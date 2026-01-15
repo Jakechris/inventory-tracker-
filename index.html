@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Howkel Carpets Soft Top Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: white;
+      border-radius: 16px;
+      padding: 25px 35px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    h1 {
+      color: #1a1a2e;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .header-subtitle {
+      color: #6b7280;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .add-form {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      margin-bottom: 25px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .add-form input {
+      padding: 14px 18px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 14px;
+      flex: 1;
+      min-width: 150px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .add-form input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .add-form input::placeholder {
+      color: #9ca3af;
+    }
+
+    .add-form button {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .add-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .inventory-table {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+    }
+
+    th {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    th:first-child {
+      border-radius: 0;
+    }
+
+    th:last-child {
+      border-radius: 0;
+    }
+
+    td {
+      border-bottom: 1px solid #f3f4f6;
+      color: #374151;
+      font-size: 14px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background: #f9fafb;
+    }
+
+    .status-checkboxes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-checkboxes label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #4b5563;
+      padding: 8px 14px;
+      background: #f3f4f6;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+
+    .status-checkboxes label:hover {
+      background: #e5e7eb;
+    }
+
+    .status-checkboxes input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #667eea;
+    }
+
+    .delete-btn {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+    }
+
+    .delete-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 40px;
+      color: #9ca3af;
+      font-size: 15px;
+    }
+
+    .in-stock-checked {
+      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%) !important;
+    }
+
+    .at-mill-checked {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+    }
+
+    .getting-backed-checked {
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%) !important;
+    }
+
+    .backed-options {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: 10px;
+      flex-wrap: wrap;
+      border: 1px solid #e2e8f0;
+    }
+
+    .backed-options select {
+      padding: 10px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .backed-options select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .backed-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    .date-input-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .date-input-group label {
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .date-input-group input[type="date"] {
+      padding: 10px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .date-input-group input[type="date"]:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .location-status {
+      color: #059669;
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 8px;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .confirmed-status {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .edit-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    }
+
+    .edit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+    .search-sort-bar {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      margin-bottom: 25px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-container {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 14px 18px 14px 45px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .search-container input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      font-size: 18px;
+    }
+
+    .sort-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-container label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    .sort-container select {
+      padding: 14px 18px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sort-container select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .highlight-row {
+      animation: highlightPulse 2s ease-in-out;
+    }
+
+    @keyframes highlightPulse {
+      0%, 100% { box-shadow: none; }
+      50% { box-shadow: inset 0 0 0 3px #667eea; }
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px 10px;
+      }
+
+      .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+        padding: 20px 15px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+      }
+
+      .header-left {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .logo {
+        width: 50px;
+        height: 50px;
+      }
+
+      h1 {
+        font-size: 18px;
+      }
+
+      .header-subtitle {
+        font-size: 12px;
+      }
+
+      .add-form {
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        flex-direction: column;
+      }
+
+      .add-form input {
+        width: 100%;
+        padding: 12px 14px;
+        min-width: unset;
+      }
+
+      .add-form button {
+        width: 100%;
+        padding: 14px 20px;
+      }
+
+      .search-sort-bar {
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        flex-direction: column;
+      }
+
+      .search-container {
+        width: 100%;
+        min-width: unset;
+      }
+
+      .search-container input {
+        padding: 12px 14px 12px 40px;
+      }
+
+      .sort-container {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .sort-container select {
+        flex: 1;
+        padding: 12px 14px;
+      }
+
+      .inventory-table {
+        border-radius: 12px;
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 600px;
+      }
+
+      th, td {
+        padding: 12px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      th {
+        font-size: 11px;
+      }
+
+      .status-checkboxes {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .status-checkboxes label {
+        justify-content: flex-start;
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+
+      .backed-options {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 10px 12px;
+      }
+
+      .backed-options select {
+        width: 100%;
+        padding: 10px 12px;
+      }
+
+      .backed-options label {
+        justify-content: flex-start;
+      }
+
+      .date-input-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .date-input-group input[type="date"] {
+        width: 100%;
+        padding: 10px 12px;
+      }
+
+      .location-status {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .confirmed-status {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .edit-btn, .delete-btn {
+        padding: 10px 16px;
+        font-size: 12px;
+      }
+
+      .empty-state {
+        padding: 40px 20px;
+        font-size: 14px;
+      }
+    }
+
+    /* Extra small devices */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 16px;
+      }
+
+      .logo {
+        width: 45px;
+        height: 45px;
+      }
+
+      table {
+        min-width: 550px;
+      }
+
+      th, td {
+        padding: 10px 8px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-left">
+        <img src="logo.png" alt="Howkel Carpets" class="logo">
+        <div>
+          <h1>Howkel Carpets Soft Top Tracker</h1>
+          <div class="header-subtitle">Manage your inventory efficiently</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="add-form">
+      <input type="text" id="itemCode" placeholder="Code Number">
+      <input type="text" id="itemName" placeholder="Item Name">
+      <input type="text" id="itemSize" placeholder="Size">
+      <button onclick="addItem()">Add Item</button>
+    </div>
+
+    <div class="search-sort-bar">
+      <div class="search-container">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="searchInput" placeholder="Search by code or name..." oninput="searchItems()">
+      </div>
+      <div class="sort-container">
+        <label>Sort by:</label>
+        <select id="sortSelect" onchange="sortItems()">
+          <option value="dateDesc">Date (Newest)</option>
+          <option value="dateAsc">Date (Oldest)</option>
+          <option value="nameAsc">Name (A-Z)</option>
+          <option value="nameDesc">Name (Z-A)</option>
+          <option value="codeAsc">Code (A-Z)</option>
+          <option value="codeDesc">Code (Z-A)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="inventory-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Date Added</th>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Size</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryBody">
+        </tbody>
+      </table>
+      <div id="emptyState" class="empty-state">
+        No items in inventory. Add your first item above.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load inventory from localStorage or start with empty array
+    let inventory = JSON.parse(localStorage.getItem('inventory')) || [];
+    let currentSort = 'dateDesc';
+    let searchTerm = '';
+
+    function saveInventory() {
+      localStorage.setItem('inventory', JSON.stringify(inventory));
+    }
+
+    function getFilteredAndSortedInventory() {
+      // Filter by search term
+      let filtered = inventory.map((item, originalIndex) => ({ ...item, originalIndex }));
+
+      if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        filtered = filtered.filter(item =>
+          (item.name && item.name.toLowerCase().includes(term)) ||
+          (item.code && item.code.toLowerCase().includes(term))
+        );
+      }
+
+      // Sort
+      filtered.sort((a, b) => {
+        switch (currentSort) {
+          case 'dateDesc':
+            return parseDateGB(b.dateAdded) - parseDateGB(a.dateAdded);
+          case 'dateAsc':
+            return parseDateGB(a.dateAdded) - parseDateGB(b.dateAdded);
+          case 'nameAsc':
+            return (a.name || '').localeCompare(b.name || '');
+          case 'nameDesc':
+            return (b.name || '').localeCompare(a.name || '');
+          case 'codeAsc':
+            return (a.code || '').localeCompare(b.code || '');
+          case 'codeDesc':
+            return (b.code || '').localeCompare(a.code || '');
+          default:
+            return 0;
+        }
+      });
+
+      return filtered;
+    }
+
+    function parseDateGB(dateStr) {
+      if (!dateStr) return 0;
+      const parts = dateStr.split('/');
+      if (parts.length === 3) {
+        return new Date(parts[2], parts[1] - 1, parts[0]).getTime();
+      }
+      return 0;
+    }
+
+    function searchItems() {
+      searchTerm = document.getElementById('searchInput').value.trim();
+      renderInventory();
+    }
+
+    function sortItems() {
+      currentSort = document.getElementById('sortSelect').value;
+      renderInventory();
+    }
+
+    function renderInventory() {
+      const tbody = document.getElementById('inventoryBody');
+      const emptyState = document.getElementById('emptyState');
+
+      if (inventory.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      const filteredInventory = getFilteredAndSortedInventory();
+
+      if (filteredInventory.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        emptyState.textContent = 'No items match your search.';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      emptyState.textContent = 'No items in inventory. Add your first item above.';
+
+      tbody.innerHTML = filteredInventory.map((item) => {
+        const index = item.originalIndex;
+        let rowClass = '';
+        if (item.inStock) rowClass = 'in-stock-checked';
+        else if (item.atMill) rowClass = 'at-mill-checked';
+        else if (item.gettingBacked) rowClass = 'getting-backed-checked';
+
+        // If In Stock confirmed, show simplified view
+        if (item.stockConfirmed && item.inStock && item.stockLocation) {
+          let dateDisplay = item.stockDate ? ` | Date: ${item.stockDate}` : '';
+          return `
+            <tr class="${rowClass}">
+              <td>${item.dateAdded || ''}</td>
+              <td>${escapeHtml(item.code)}</td>
+              <td>${escapeHtml(item.name)}</td>
+              <td>${escapeHtml(item.size)}</td>
+              <td>
+                <div class="confirmed-status">
+                  <div class="location-status">Location: ${escapeHtml(item.stockLocation)}${dateDisplay}</div>
+                  <button class="edit-btn" onclick="editStockItem(${index})">Edit</button>
+                </div>
+              </td>
+              <td>
+                <button class="delete-btn" onclick="deleteItem(${index})">Delete</button>
+              </td>
+            </tr>
+          `;
+        }
+
+        // If Getting Backed confirmed, show simplified view
+        if (item.confirmed && item.gettingBacked && item.backedLocation) {
+          let dateDisplay = item.dateSentOff ? ` | Sent: ${item.dateSentOff}` : '';
+          return `
+            <tr class="${rowClass}">
+              <td>${item.dateAdded || ''}</td>
+              <td>${escapeHtml(item.code)}</td>
+              <td>${escapeHtml(item.name)}</td>
+              <td>${escapeHtml(item.size)}</td>
+              <td>
+                <div class="confirmed-status">
+                  <div class="location-status">Location: ${escapeHtml(item.backedLocation)}${dateDisplay}</div>
+                  <button class="edit-btn" onclick="editItem(${index})">Edit</button>
+                </div>
+              </td>
+              <td>
+                <button class="delete-btn" onclick="deleteItem(${index})">Delete</button>
+              </td>
+            </tr>
+          `;
+        }
+
+        // If At the Mill confirmed, show simplified view
+        if (item.millConfirmed && item.atMill) {
+          return `
+            <tr class="${rowClass}">
+              <td>${item.dateAdded || ''}</td>
+              <td>${escapeHtml(item.code)}</td>
+              <td>${escapeHtml(item.name)}</td>
+              <td>${escapeHtml(item.size)}</td>
+              <td>
+                <div class="confirmed-status">
+                  <div class="location-status">At the Mill</div>
+                  <button class="edit-btn" onclick="editMillItem(${index})">Edit</button>
+                </div>
+              </td>
+              <td>
+                <button class="delete-btn" onclick="deleteItem(${index})">Delete</button>
+              </td>
+            </tr>
+          `;
+        }
+
+        // Build In Stock options HTML if inStock is checked
+        let stockOptionsHtml = '';
+        if (item.inStock) {
+          let stockDateInputHtml = '';
+          if (item.stockLocation) {
+            stockDateInputHtml = `
+              <div class="date-input-group">
+                <label>Date:</label>
+                <input type="date" value="${item.stockDate || ''}" onchange="updateStockDate(${index}, this.value)">
+              </div>
+            `;
+          }
+
+          stockOptionsHtml = `
+            <div class="backed-options">
+              <select onchange="updateStockLocation(${index}, this.value)">
+                <option value="">Select location...</option>
+                <option value="Town shop" ${item.stockLocation === 'Town shop' ? 'selected' : ''}>Town shop</option>
+                <option value="Xmoor" ${item.stockLocation === 'Xmoor' ? 'selected' : ''}>Xmoor</option>
+              </select>
+              ${stockDateInputHtml}
+              <label>
+                <input type="checkbox" ${item.stockConfirmed ? 'checked' : ''} onchange="updateStockConfirmed(${index}, this.checked)">
+                Confirmed
+              </label>
+            </div>
+          `;
+        }
+
+        // Build stock location status display
+        let stockStatusHtml = '';
+        if (item.stockLocation && item.inStock) {
+          let dateDisplay = item.stockDate ? ` | Date: ${item.stockDate}` : '';
+          stockStatusHtml = `<div class="location-status">Location: ${escapeHtml(item.stockLocation)}${dateDisplay}</div>`;
+        }
+
+        // Build backed options HTML if gettingBacked is checked
+        let backedOptionsHtml = '';
+        if (item.gettingBacked) {
+          // Date input only shows after location is selected
+          let dateInputHtml = '';
+          if (item.backedLocation) {
+            dateInputHtml = `
+              <div class="date-input-group">
+                <label>Date Sent Off:</label>
+                <input type="date" value="${item.dateSentOff || ''}" onchange="updateDateSentOff(${index}, this.value)">
+              </div>
+            `;
+          }
+
+          backedOptionsHtml = `
+            <div class="backed-options">
+              <select onchange="updateLocation(${index}, this.value)">
+                <option value="">Select location...</option>
+                <option value="Penthouse" ${item.backedLocation === 'Penthouse' ? 'selected' : ''}>Penthouse</option>
+                <option value="gtuft" ${item.backedLocation === 'gtuft' ? 'selected' : ''}>gtuft</option>
+                <option value="cavlier" ${item.backedLocation === 'cavlier' ? 'selected' : ''}>cavlier</option>
+              </select>
+              ${dateInputHtml}
+              <label>
+                <input type="checkbox" ${item.confirmed ? 'checked' : ''} onchange="updateStatus(${index}, 'confirmed', this.checked)">
+                Confirmed
+              </label>
+            </div>
+          `;
+        }
+
+        // Build location status display
+        let locationStatusHtml = '';
+        if (item.backedLocation && item.gettingBacked) {
+          let dateDisplay = item.dateSentOff ? ` | Sent: ${item.dateSentOff}` : '';
+          locationStatusHtml = `<div class="location-status">Location: ${escapeHtml(item.backedLocation)}${dateDisplay}</div>`;
+        }
+
+        // Build At the Mill options HTML
+        let millOptionsHtml = '';
+        if (item.atMill) {
+          millOptionsHtml = `
+            <div class="backed-options">
+              <label>
+                <input type="checkbox" ${item.millConfirmed ? 'checked' : ''} onchange="updateMillConfirmed(${index}, this.checked)">
+                Confirmed
+              </label>
+            </div>
+          `;
+        }
+
+        return `
+          <tr class="${rowClass}">
+            <td>${item.dateAdded || ''}</td>
+            <td>${escapeHtml(item.code)}</td>
+            <td>${escapeHtml(item.name)}</td>
+            <td>${escapeHtml(item.size)}</td>
+            <td>
+              <div class="status-checkboxes">
+                <label>
+                  <input type="checkbox" ${item.inStock ? 'checked' : ''} onchange="updateStatus(${index}, 'inStock', this.checked)">
+                  In Stock
+                </label>
+                <label>
+                  <input type="checkbox" ${item.gettingBacked ? 'checked' : ''} onchange="updateStatus(${index}, 'gettingBacked', this.checked)">
+                  Getting Backed
+                </label>
+                <label>
+                  <input type="checkbox" ${item.atMill ? 'checked' : ''} onchange="updateStatus(${index}, 'atMill', this.checked)">
+                  At the Mill
+                </label>
+              </div>
+              ${stockOptionsHtml}
+              ${stockStatusHtml}
+              ${backedOptionsHtml}
+              ${locationStatusHtml}
+              ${millOptionsHtml}
+            </td>
+            <td>
+              <button class="delete-btn" onclick="deleteItem(${index})">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function addItem() {
+      const name = document.getElementById('itemName').value.trim();
+      const size = document.getElementById('itemSize').value.trim();
+      const code = document.getElementById('itemCode').value.trim();
+
+      if (!name) {
+        alert('Please enter an item name');
+        return;
+      }
+
+      inventory.push({
+        dateAdded: new Date().toLocaleDateString('en-GB'),
+        name,
+        size,
+        code,
+        inStock: false,
+        gettingBacked: false,
+        atMill: false,
+        backedLocation: '',
+        dateSentOff: '',
+        confirmed: false,
+        stockLocation: '',
+        stockDate: '',
+        stockConfirmed: false,
+        millConfirmed: false
+      });
+
+      saveInventory();
+      renderInventory();
+
+      // Clear inputs
+      document.getElementById('itemName').value = '';
+      document.getElementById('itemSize').value = '';
+      document.getElementById('itemCode').value = '';
+      document.getElementById('itemName').focus();
+    }
+
+    function updateStatus(index, status, checked) {
+      // If checking a main status, uncheck the others (mutually exclusive)
+      if (checked && (status === 'inStock' || status === 'gettingBacked' || status === 'atMill')) {
+        inventory[index].inStock = false;
+        inventory[index].gettingBacked = false;
+        inventory[index].atMill = false;
+        // Clear getting backed options when switching away
+        if (status !== 'gettingBacked') {
+          inventory[index].backedLocation = '';
+          inventory[index].dateSentOff = '';
+          inventory[index].confirmed = false;
+        }
+        // Clear in stock options when switching away
+        if (status !== 'inStock') {
+          inventory[index].stockLocation = '';
+          inventory[index].stockDate = '';
+          inventory[index].stockConfirmed = false;
+        }
+        // Clear mill confirmed when switching away
+        if (status !== 'atMill') {
+          inventory[index].millConfirmed = false;
+        }
+      }
+
+      inventory[index][status] = checked;
+
+      // Clear location and date if unchecking gettingBacked
+      if (status === 'gettingBacked' && !checked) {
+        inventory[index].backedLocation = '';
+        inventory[index].dateSentOff = '';
+        inventory[index].confirmed = false;
+      }
+      // Clear stock options if unchecking inStock
+      if (status === 'inStock' && !checked) {
+        inventory[index].stockLocation = '';
+        inventory[index].stockDate = '';
+        inventory[index].stockConfirmed = false;
+      }
+      // Clear mill confirmed if unchecking atMill
+      if (status === 'atMill' && !checked) {
+        inventory[index].millConfirmed = false;
+      }
+      saveInventory();
+      renderInventory();
+    }
+
+    function updateLocation(index, location) {
+      inventory[index].backedLocation = location;
+      // Clear date if location is cleared
+      if (!location) {
+        inventory[index].dateSentOff = '';
+      }
+      saveInventory();
+      renderInventory();
+    }
+
+    function updateDateSentOff(index, date) {
+      inventory[index].dateSentOff = date;
+      saveInventory();
+      renderInventory();
+    }
+
+    function editItem(index) {
+      inventory[index].confirmed = false;
+      saveInventory();
+      renderInventory();
+    }
+
+    function updateStockLocation(index, location) {
+      inventory[index].stockLocation = location;
+      if (!location) {
+        inventory[index].stockDate = '';
+      }
+      saveInventory();
+      renderInventory();
+    }
+
+    function updateStockDate(index, date) {
+      inventory[index].stockDate = date;
+      saveInventory();
+      renderInventory();
+    }
+
+    function updateStockConfirmed(index, confirmed) {
+      inventory[index].stockConfirmed = confirmed;
+      saveInventory();
+      renderInventory();
+    }
+
+    function editStockItem(index) {
+      inventory[index].stockConfirmed = false;
+      saveInventory();
+      renderInventory();
+    }
+
+    function updateMillConfirmed(index, confirmed) {
+      inventory[index].millConfirmed = confirmed;
+      saveInventory();
+      renderInventory();
+    }
+
+    function editMillItem(index) {
+      inventory[index].millConfirmed = false;
+      saveInventory();
+      renderInventory();
+    }
+
+    function deleteItem(index) {
+      if (confirm('Are you sure you want to delete this item?')) {
+        inventory.splice(index, 1);
+        saveInventory();
+        renderInventory();
+      }
+    }
+
+    // Allow Enter key to add item
+    document.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && (e.target.id === 'itemName' || e.target.id === 'itemSize' || e.target.id === 'itemCode')) {
+        addItem();
+      }
+    });
+
+    // Initial render
+    renderInventory();
+  </script>
+</body>
+</html>
